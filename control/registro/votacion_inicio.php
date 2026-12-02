@@ -12,8 +12,8 @@ if (($_SESSION['rol'] ?? '') === 'pantalla') { header('Location: votacion_pantal
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Votación | POLÍTICA</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1b2a'/><text x='50' y='72' font-family='Arial,Helvetica,sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%234db8ff'>S</text></svg>">
-  <link rel="stylesheet" href="css/app.css" />
-  <link rel="stylesheet" href="css/votacion.css" />
+  <link rel="stylesheet" href="css/app.css?v=<?= @filemtime(__DIR__ . '/css/app.css') ?>" />
+  <link rel="stylesheet" href="css/votacion.css?v=<?= @filemtime(__DIR__ . '/css/votacion.css') ?>" />
 </head>
 <body>
 
@@ -126,8 +126,8 @@ if (($_SESSION['rol'] ?? '') === 'pantalla') { header('Location: votacion_pantal
     <div class="v-panel"><h3>Avance por mesa</h3>
       <div class="v-scroll"><table class="v-tabla"><thead><tr><th>CENTRO</th><th>MESA</th><th>FISCAL</th><th>ACTA</th><th>VERIFICADOR</th><th></th></tr></thead><tbody id="avanceBody"><tr><td colspan="6">Cargando...</td></tr></tbody></table></div>
     </div>
-    <script src="js/votacion_comun.js"></script>
-    <script src="js/votacion_inicio.js"></script>
+    <script src="js/votacion_comun.js?v=<?= @filemtime(__DIR__ . '/js/votacion_comun.js') ?>"></script>
+    <script src="js/votacion_inicio.js?v=<?= @filemtime(__DIR__ . '/js/votacion_inicio.js') ?>"></script>
     <?php endif; ?>
   </div>
 </main>

@@ -7,9 +7,11 @@ require_once 'config.php';
 verificarSesionAPI();
 setCabecerasJSON();
 requerirAdmin();
+require_once 'votacion_lib.php';
 
 $data   = json_decode(file_get_contents('php://input'), true) ?: [];
 $accion = trim($data['accion'] ?? '');
+if ($accion !== 'listar') register_shutdown_function('invalidarResumen');   // cambia lo que muestra la pantalla
 
 switch ($accion) {
     case 'listar':       listar();            break;

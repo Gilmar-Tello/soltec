@@ -10,9 +10,11 @@ require_once 'config.php';
 verificarSesionAPI();
 setCabecerasJSON();
 requerirAdmin();
+require_once 'votacion_lib.php';
 
 $data   = json_decode(file_get_contents('php://input'), true) ?: [];
 $accion = trim($data['accion'] ?? '');
+if (!in_array($accion, ['listar', 'mesasListar', 'catalogos'], true)) register_shutdown_function('invalidarResumen');
 
 switch ($accion) {
     case 'listar':         listarCentros();          break;

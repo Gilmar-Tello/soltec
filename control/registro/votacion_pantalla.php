@@ -11,8 +11,8 @@ requerirRolPagina(['pantalla','administrador']);
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Conteo en vivo | POLÍTICA</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1b2a'/><text x='50' y='72' font-family='Arial,Helvetica,sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%234db8ff'>S</text></svg>">
-  <link rel="stylesheet" href="css/app.css" />
-  <link rel="stylesheet" href="css/votacion.css" />
+  <link rel="stylesheet" href="css/app.css?v=<?= @filemtime(__DIR__ . '/css/app.css') ?>" />
+  <link rel="stylesheet" href="css/votacion.css?v=<?= @filemtime(__DIR__ . '/css/votacion.css') ?>" />
 </head>
 <body class="pantalla">
 <div class="pant">
@@ -29,6 +29,6 @@ requerirRolPagina(['pantalla','administrador']);
     <span><span id="act">—</span> &nbsp;·&nbsp; <button id="btnFull">Pantalla completa</button> &nbsp;·&nbsp; <?php if (esAdmin()): ?><a href="votacion_inicio.php">Volver</a><?php else: ?><a href="logout.php">Salir</a><?php endif; ?></span>
   </div>
 </div>
-<script src="js/votacion_pantalla.js"></script>
+<script src="js/votacion_pantalla.js?v=<?= @filemtime(__DIR__ . '/js/votacion_pantalla.js') ?>"></script>
 </body>
 </html>

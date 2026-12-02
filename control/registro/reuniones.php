@@ -9,9 +9,9 @@ require_once 'phpbackend/session_check.php';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>POLÍTICA — <?= $titulo_pagina ?></title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1b2a'/><text x='50' y='72' font-family='Arial,Helvetica,sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%234db8ff'>S</text></svg>">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=<?= @filemtime(__DIR__ . '/css/app.css') ?>">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/reuniones.css">
+  <link rel="stylesheet" href="css/reuniones.css?v=<?= @filemtime(__DIR__ . '/css/reuniones.css') ?>">
 </head>
 <body>
 
@@ -407,6 +407,6 @@ require_once 'phpbackend/session_check.php';
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="js/reuniones.js"></script>
+<script src="js/reuniones.js?v=<?= @filemtime(__DIR__ . '/js/reuniones.js') ?>"></script>
 </body>
 </html>

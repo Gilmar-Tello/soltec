@@ -10,8 +10,8 @@ soloAdmin();
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Candidatos a alcalde | POLÍTICA</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1b2a'/><text x='50' y='72' font-family='Arial,Helvetica,sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%234db8ff'>S</text></svg>">
-  <link rel="stylesheet" href="css/app.css" />
-  <link rel="stylesheet" href="css/comunidades.css" />
+  <link rel="stylesheet" href="css/app.css?v=<?= @filemtime(__DIR__ . '/css/app.css') ?>" />
+  <link rel="stylesheet" href="css/comunidades.css?v=<?= @filemtime(__DIR__ . '/css/comunidades.css') ?>" />
 </head>
 <body>
 
@@ -142,6 +142,6 @@ soloAdmin();
     <div class="modal-footer"><button class="btn btn-outline" data-cerrar="modalEliminar">Cancelar</button><button class="btn btn-danger" id="btnConfirmarEliminar">Sí, eliminar</button></div>
   </div>
 </div><div class="toast" id="toast"></div>
-<script src="js/candidatos.js"></script>
+<script src="js/candidatos.js?v=<?= @filemtime(__DIR__ . '/js/candidatos.js') ?>"></script>
 </body>
 </html>

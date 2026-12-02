@@ -78,23 +78,28 @@ function recalcular() {
 
 function mostrarFoto(src) { const i = $('fotoPrev'); i.src = src; i.style.display = 'block'; $('fotoEstado').textContent = 'Foto guardada.'; $('fotoEstado').style.color = '#14703a'; }
 
-function aDataURL(file) {
-  return new Promise((res, rej) => {
-    const img = new Image(), u = URL.createObjectURL(file);
-    img.onload = () => {
-      const M = 1600, k = Math.min(1, M / Math.max(img.width, img.height));
-      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-      res(c.toDataURL('image/jpeg', 0.82));
-    };
-    img.onerror = () => rej(new Error('img')); img.src = u;
-  });
+/* Lee la foto SIN usar blob: (la política de seguridad del sitio no lo permite en <img>).
+   1) createImageBitmap  2) FileReader + data: URL como alternativa. */
+async function cargarBitmap(file) {
+  if (window.createImageBitmap) {
+    try { return await createImageBitmap(file); } catch (_) { /* probar alternativa */ }
+  }
+  const url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => no(new Error('lectura')); f.readAsDataURL(file); });
+  return await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('imagen')); i.src = url; });
+}
+async function aDataURL(file) {
+  const img = await cargarBitmap(file);
+  const w0 = img.width, h0 = img.height, M = 1600, k = Math.min(1, M / Math.max(w0, h0));
+  const c = document.createElement('canvas'); c.width = Math.round(w0 * k); c.height = Math.round(h0 * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  if (img.close) img.close();
+  return c.toDataURL('image/jpeg', 0.82);
 }
 async function subirFoto(e) {
   const f = e.target.files[0]; if (!f) return;
   $('fotoEstado').textContent = 'Subiendo foto…'; $('fotoEstado').style.color = 'var(--muted)';
   let data;
-  try { data = await aDataURL(f); } catch { $('fotoEstado').textContent = 'No se pudo leer la imagen.'; return; }
+  try { data = await aDataURL(f); } catch { $('fotoEstado').textContent = 'No se pudo leer la imagen. Pruebe con otra foto o tómela de nuevo con la cámara.'; $('fotoEstado').style.color = '#b42318'; return; }
   const r = await api(API, { accion: 'subirFoto', idmesa: D.mesa.idmesa, imagen: data });
   if (r.ok) { fotoLista = true; mostrarFoto(data); } else { $('fotoEstado').textContent = r.mensaje || 'No se pudo subir la foto.'; $('fotoEstado').style.color = '#b42318'; }
 }

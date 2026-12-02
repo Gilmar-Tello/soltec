@@ -7,10 +7,12 @@ require_once 'config.php';
 verificarSesionAPI();
 setCabecerasJSON();
 requerirAdmin();   // catálogos/informes: solo administradores
+require_once 'votacion_lib.php';
 
 $body   = file_get_contents('php://input');
 $data   = json_decode($body, true);
 $accion = trim($data['accion'] ?? '');
+if ($accion !== 'listar') register_shutdown_function('invalidarResumen');   // los nombres salen en la pantalla
 
 switch ($accion) {
     case 'listar':       listarComunidades();      break;

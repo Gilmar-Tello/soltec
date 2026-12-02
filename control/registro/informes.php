@@ -12,9 +12,9 @@ soloAdmin();
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>POLÍTICA — Informes</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1b2a'/><text x='50' y='72' font-family='Arial,Helvetica,sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%234db8ff'>S</text></svg>">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=<?= @filemtime(__DIR__ . '/css/app.css') ?>">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/informes.css">
+  <link rel="stylesheet" href="css/informes.css?v=<?= @filemtime(__DIR__ . '/css/informes.css') ?>">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
@@ -316,6 +316,6 @@ soloAdmin();
   </div>
 </div>
 
-<script src="js/informes.js"></script>
+<script src="js/informes.js?v=<?= @filemtime(__DIR__ . '/js/informes.js') ?>"></script>
 </body>
 </html>

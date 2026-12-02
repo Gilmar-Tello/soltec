@@ -21,6 +21,11 @@ function requerirRolPagina(array $roles): void {
     }
 }
 
+/** Descarta el resumen guardado; la pantalla lo recalcula en su próxima lectura. */
+function invalidarResumen(): void {
+    try { conectar()->exec("DELETE FROM resumen_cache WHERE clave = 'conteo'"); } catch (Throwable $e) { /* tabla aún no instalada */ }
+}
+
 /** Carpeta privada para las fotos de actas (fuera de public_html). */
 function dirActas(): string {
     $dir = __DIR__;
