@@ -340,7 +340,7 @@ function renderTabla() {
             </div>
           </div>
         </td>
-        <td style="font-size:13px">+502 ${l.telefono}</td>
+        <td style="font-size:13px">+502 ${String(l.telefono).replace(/^\+?502/, '')}</td>
         <td style="font-size:13px">${l.comunidad_nombre  ?? '—'}</td>
         <td style="font-size:13px">${l.tipolider_nombre  ?? '—'}</td>
         <td style="font-size:13px">${l.campania_nombre   ?? '—'}</td>
