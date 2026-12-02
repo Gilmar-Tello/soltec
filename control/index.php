@@ -164,15 +164,6 @@ if (isset($_SESSION['idusuario']) && revalidarUsuario()) {
 
 <div class="login-card">
   <div class="login-header">
-    <div class="login-logo">
-      <svg viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="48" r="44" stroke="white" stroke-width="5" fill="none"/>
-        <rect x="30" y="14" width="10" height="38" rx="5" fill="white"/>
-        <rect x="44" y="10" width="10" height="42" rx="5" fill="white"/>
-        <rect x="58" y="14" width="10" height="38" rx="5" fill="white"/>
-        <path d="M30 48 Q30 72 50 72 Q70 72 70 48" stroke="#4db8ff" stroke-width="9" fill="none" stroke-linecap="round"/>
-      </svg>
-    </div>
     <div class="login-title">POLÍTICA</div>
     <div class="login-sub">Sistema de Registro</div>
   </div>

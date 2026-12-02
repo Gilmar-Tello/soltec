@@ -78,15 +78,6 @@ soloAdmin();
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-logo">
-    <div class="logo-icon">
-      <svg viewBox="0 0 100 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="48" r="44" stroke="white" stroke-width="5" fill="none"/>
-        <rect x="30" y="14" width="10" height="38" rx="5" fill="white"/>
-        <rect x="44" y="10" width="10" height="42" rx="5" fill="white"/>
-        <rect x="58" y="14" width="10" height="38" rx="5" fill="white"/>
-        <path d="M30 48 Q30 72 50 72 Q70 72 70 48" stroke="#4db8ff" stroke-width="9" fill="none" stroke-linecap="round"/>
-      </svg>
-    </div>
     <div><span>POLÍTICA</span><small>Sistema de Registro</small></div>
   </div>
   <nav class="sidebar-menu">
