@@ -1,6 +1,9 @@
 <?php
 // votacion_inicio.php — Inicio del módulo de votación
 require_once 'phpbackend/session_check.php';
+require_once 'phpbackend/votacion_lib.php';
+requerirRolPagina(['administrador','fiscal','verificador','pantalla']);
+if (($_SESSION['rol'] ?? '') === 'pantalla') { header('Location: votacion_pantalla.php'); exit; }
 ?>
 <!doctype html>
 <html lang="es">
@@ -10,6 +13,7 @@ require_once 'phpbackend/session_check.php';
   <title>Votación | POLÍTICA</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1b2a'/><text x='50' y='72' font-family='Arial,Helvetica,sans-serif' font-size='68' font-weight='bold' text-anchor='middle' fill='%234db8ff'>S</text></svg>">
   <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/votacion.css" />
 </head>
 <body>
 
@@ -105,16 +109,29 @@ require_once 'phpbackend/session_check.php';
     <div class="topbar-title"><span>Control de votación — Alcaldía de Chicacao</span></div>
   </header>
   <div class="content">
-    <div class="table-panel" style="padding:28px">
-      <h2 style="margin:0 0 8px;color:var(--text)">Bienvenido, <?= h($_SESSION['nombre'] ?? $_SESSION['usuario'] ?? '') ?></h2>
-      <?php if (esAdmin()): ?>
-        <p style="color:var(--muted);line-height:1.6">Configure primero los <a href="centros.php">centros de votación y sus mesas</a> y los <a href="candidatos.php">candidatos a alcalde</a>. Cree los usuarios con rol Fiscal, Verificador o Pantalla en <a href="usuarios.php">Usuarios</a> y asigne cada fiscal a su mesa.</p>
+    <div class="alert-box" id="alertBox" style="display:none;"></div>
+    <div class="v-panel">
+      <h3>Bienvenido, <?= h($_SESSION['nombre'] ?? $_SESSION['usuario'] ?? '') ?></h3>
+      <?php $rol = $_SESSION['rol'] ?? ''; ?>
+      <?php if ($rol === 'fiscal'): ?>
+        <p style="color:var(--muted);line-height:1.6">Registre aquí el resultado del acta de su mesa. Entre a <a href="votacion_acta.php"><b>Mi acta</b></a>, escriba los votos de cada candidato, tome la foto del acta y envíela a verificación.</p>
+      <?php elseif ($rol === 'verificador'): ?>
+        <p style="color:var(--muted);line-height:1.6">Revise las actas enviadas por los fiscales en <a href="votacion_verificar.php"><b>Verificar actas</b></a>. Compare los números con la foto y confirme o devuelva el acta con el motivo.</p>
       <?php else: ?>
-        <p style="color:var(--muted);line-height:1.6">Su acceso está listo (rol: <b><?= h($_SESSION['rol'] ?? '') ?></b>). Las herramientas de captura de actas y el conteo en vivo se habilitarán en la siguiente etapa del sistema.</p>
+        <p style="color:var(--muted);line-height:1.6">Configure <a href="centros.php">centros y mesas</a> y <a href="candidatos.php">candidatos</a>; cree usuarios Fiscal, Verificador y Pantalla en <a href="usuarios.php">Usuarios</a>. Abajo ve el avance de las actas. La pantalla pública está en <a href="votacion_pantalla.php">Conteo en vivo</a>.</p>
       <?php endif; ?>
     </div>
+    <?php if ($rol === 'administrador'): ?>
+    <div class="v-stats" id="stats"></div>
+    <div class="v-panel"><h3>Avance por mesa</h3>
+      <div class="v-scroll"><table class="v-tabla"><thead><tr><th>CENTRO</th><th>MESA</th><th>FISCAL</th><th>ACTA</th><th>VERIFICADOR</th><th></th></tr></thead><tbody id="avanceBody"><tr><td colspan="6">Cargando...</td></tr></tbody></table></div>
+    </div>
+    <script src="js/votacion_comun.js"></script>
+    <script src="js/votacion_inicio.js"></script>
+    <?php endif; ?>
   </div>
 </main>
+<div class="toast" id="toast"></div>
 <script>document.getElementById('btnMenuToggle')?.addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));</script>
 </body>
 </html>

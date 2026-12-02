@@ -1,0 +1,69 @@
+/* ============================================================
+   POLÍTICA — css/votacion.css (módulo de votación, fase 2)
+   Requiere: css/app.css
+   ============================================================ */
+.v-panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+.v-panel h3{margin:0 0 12px;font-size:16px;color:var(--text)}
+.mesa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mesa-card{text-align:left;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;font:inherit;color:var(--text)}
+.mesa-card:hover{border-color:#2563eb}
+.mesa-card b{font-size:18px;display:block}
+.mesa-card small{color:var(--muted);display:block;margin:2px 0 8px}
+.vb{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:700}
+.b-gris{background:#eef2f7;color:#5b6779}.b-azul{background:#eaf4ff;color:#1b4bc0}
+.b-amar{background:#fff4d6;color:#8a6100}.b-verde{background:#dff6e7;color:#14703a}.b-rojo{background:#fde4e4;color:#b42318}
+.cand-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cand-row:last-child{border-bottom:0}
+.cand-chip{width:10px;align-self:stretch;border-radius:5px;flex:none}
+.cand-info{flex:1;min-width:0}
+.cand-info b{display:block;font-size:14px}
+.cand-info span{font-size:12.5px;color:var(--muted)}
+.num-in{width:120px;padding:12px;font-size:22px;font-weight:800;text-align:right;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text)}
+.num-in:focus{outline:none;border-color:#2563eb}
+.num-in:disabled{background:#f4f7fb}
+.v-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font-size:15px}
+.v-total b{font-size:24px}
+.v-aviso{background:#fff4d6;color:#8a6100;border-radius:10px;padding:10px 14px;font-size:13px;margin:10px 0}
+.v-rech{background:#fde4e4;color:#b42318;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.v-fotoprev{max-width:100%;max-height:420px;border-radius:10px;border:1px solid var(--border);display:block;margin-top:10px}
+.v-acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.v-dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.v-dos{grid-template-columns:1fr}.num-in{width:100px}}
+.v-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.v-stat{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.v-stat b{display:block;font-size:24px}.v-stat span{font-size:12px;color:var(--muted)}
+.v-tabla{width:100%;border-collapse:collapse;font-size:13.5px}
+.v-tabla th{text-align:left;font-size:11.5px;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border)}
+.v-tabla td{padding:10px;border-bottom:1px solid var(--border)}
+.v-scroll{overflow-x:auto}
+
+/* ── Pantalla pública ───────────────────────────────── */
+body.pantalla{background:#0d1b2a;color:#fff;margin:0;font-family:inherit;min-height:100vh}
+.pant{max-width:1500px;margin:0 auto;padding:28px 36px}
+.pant-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.pant h1{margin:0;font-size:clamp(22px,3.2vw,40px);letter-spacing:.5px}
+.pant-sub{color:#9fb3c8;font-size:clamp(13px,1.4vw,18px);margin-top:4px}
+.pant-prog{min-width:260px;flex:1;max-width:460px}
+.pant-prog small{color:#9fb3c8;display:block;margin-bottom:6px;font-size:14px}
+.pant-barra{height:14px;background:#1b263b;border-radius:8px;overflow:hidden}
+.pant-barra i{display:block;height:100%;background:#4db8ff;transition:width .8s}
+.pant-cands{margin-top:26px}
+.pant-c{display:grid;grid-template-columns:48px minmax(200px,1fr) 2fr 150px;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #1b263b}
+.pant-pos{font-size:28px;font-weight:800;color:#4db8ff;text-align:center}
+.pant-n b{display:block;font-size:clamp(16px,2vw,26px)}
+.pant-n span{color:#9fb3c8;font-size:clamp(12px,1.3vw,17px)}
+.pant-b{height:34px;background:#1b263b;border-radius:10px;overflow:hidden}
+.pant-b i{display:block;height:100%;width:0;border-radius:10px;transition:width .9s}
+.pant-v{text-align:right}
+.pant-v b{font-size:clamp(24px,3.4vw,44px);display:block;line-height:1}
+.pant-v span{color:#9fb3c8;font-size:clamp(13px,1.5vw,20px)}
+.pant-extra{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0;color:#9fb3c8;font-size:clamp(13px,1.5vw,19px)}
+.pant-extra b{color:#fff}
+.pant h2{font-size:clamp(16px,1.8vw,24px);margin:26px 0 10px;color:#9fb3c8;font-weight:600}
+.pant table{width:100%;border-collapse:collapse;font-size:clamp(13px,1.4vw,18px)}
+.pant th{color:#9fb3c8;text-align:right;padding:8px 10px;border-bottom:1px solid #1b263b;font-weight:600}
+.pant td{text-align:right;padding:9px 10px;border-bottom:1px solid #1b263b}
+.pant th:first-child,.pant td:first-child{text-align:left}
+.pant-pie{margin-top:26px;color:#6f86a0;font-size:clamp(12px,1.2vw,15px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pant-pie a,.pant-pie button{color:#4db8ff;background:none;border:0;font:inherit;cursor:pointer;text-decoration:none}
+@media(max-width:800px){.pant{padding:18px}.pant-c{grid-template-columns:34px 1fr 110px}.pant-b{grid-column:1/-1}}

@@ -86,8 +86,13 @@ function renderMenu(string $paginaActual = ''): void {
     $admin = esAdmin();
 
     if (esRolVotacion()) {
+        $rol = $_SESSION['rol'] ?? '';
+        $it = [['votacion_inicio.php','fa-vote-yea','Inicio']];
+        if ($rol === 'fiscal')      $it[] = ['votacion_acta.php','fa-clipboard-check','Mi acta'];
+        if ($rol === 'verificador') $it[] = ['votacion_verificar.php','fa-user-shield','Verificar actas'];
+        if ($rol === 'pantalla')    $it[] = ['votacion_pantalla.php','fa-chart-bar','Conteo en vivo'];
+        $it[] = ['logout.php','fa-right-from-bracket','Salir'];
         echo '<div class="menu-label">Votación</div>';
-        $it = [['votacion_inicio.php','fa-vote-yea','Inicio'],['logout.php','fa-right-from-bracket','Salir']];
         foreach ($it as [$h,$ic,$lb]) {
             $act = basename($paginaActual) === $h ? ' active' : '';
             echo '<a href="'.$h.'" class="menu-item'.$act.'"><span class="menu-ico">'.menuSvg($ic).'</span> '.htmlspecialchars($lb).'</a>';
@@ -116,6 +121,9 @@ function renderMenu(string $paginaActual = ''): void {
             ['href' => 'votacion_inicio.php','icon' => 'fa-vote-yea',          'label' => 'Inicio votación','todos' => false],
             ['href' => 'centros.php',        'icon' => 'fa-building-columns',  'label' => 'Centros y mesas','todos' => false],
             ['href' => 'candidatos.php',     'icon' => 'fa-person-booth',      'label' => 'Candidatos',     'todos' => false],
+            ['href' => 'votacion_acta.php',  'icon' => 'fa-clipboard-check',   'label' => 'Capturar actas', 'todos' => false],
+            ['href' => 'votacion_verificar.php','icon' => 'fa-user-shield',    'label' => 'Verificar actas','todos' => false],
+            ['href' => 'votacion_pantalla.php','icon' => 'fa-chart-bar',       'label' => 'Conteo en vivo', 'todos' => false],
         ],
         'Reportes' => [
             ['href' => 'informes.php',       'icon' => 'fa-chart-bar',         'label' => 'Informes',       'todos' => false],
