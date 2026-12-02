@@ -67,3 +67,9 @@ body.pantalla{background:#0d1b2a;color:#fff;margin:0;font-family:inherit;min-hei
 .pant-pie{margin-top:26px;color:#6f86a0;font-size:clamp(12px,1.2vw,15px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .pant-pie a,.pant-pie button{color:#4db8ff;background:none;border:0;font:inherit;cursor:pointer;text-decoration:none}
 @media(max-width:800px){.pant{padding:18px}.pant-c{grid-template-columns:34px 1fr 110px}.pant-b{grid-column:1/-1}}
+
+.v-tabs{display:inline-flex;background:#eef2f7;border-radius:10px;padding:3px}
+.vtab{border:0;background:none;padding:8px 16px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--muted)}
+.vtab.activo{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 3px rgba(13,27,42,.12)}
+.v-tabla tfoot td{font-weight:800;background:#f4f7fb}
+.cum-ok{color:#14703a;font-weight:800}.cum-medio{color:#8a6100;font-weight:800}.cum-bajo{color:#b42318;font-weight:800}

@@ -124,6 +124,7 @@ function renderMenu(string $paginaActual = ''): void {
             ['href' => 'votacion_acta.php',  'icon' => 'fa-clipboard-check',   'label' => 'Capturar actas', 'todos' => false],
             ['href' => 'votacion_verificar.php','icon' => 'fa-user-shield',    'label' => 'Verificar actas','todos' => false],
             ['href' => 'votacion_pantalla.php','icon' => 'fa-chart-bar',       'label' => 'Conteo en vivo', 'todos' => false],
+            ['href' => 'votacion_comparar.php','icon' => 'fa-chart-bar',       'label' => 'Votos vs simpatizantes','todos' => false],
         ],
         'Reportes' => [
             ['href' => 'informes.php',       'icon' => 'fa-chart-bar',         'label' => 'Informes',       'todos' => false],
