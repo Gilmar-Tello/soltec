@@ -79,7 +79,7 @@ function crearUsuario(array $d): void {
             ':direccion'        => mayus($d['direccion']  ?? null),
             ':usuario'          => sanitizar($d['usuario']),
             ':password'         => password_hash($d['password'], PASSWORD_BCRYPT, ['cost' => 12]),
-            ':rol'              => in_array($d['rol'] ?? '', ['administrador','digitador'], true)
+            ':rol'              => in_array($d['rol'] ?? '', ['administrador','digitador','fiscal','verificador','pantalla'], true)
                                      ? $d['rol'] : 'digitador',
             ':estado'           => ($d['estado'] ?? '') === 'activo' ? 'activo' : 'inactivo',
         ]);
@@ -107,7 +107,7 @@ function editarUsuario(array $d): void {
 
         // No permitir que un administrador se quite a sí mismo el acceso,
         // ni dejar el sistema sin ningún administrador activo.
-        $nuevoRol    = in_array($d['rol'] ?? '', ['administrador','digitador'], true) ? $d['rol'] : 'digitador';
+        $nuevoRol    = in_array($d['rol'] ?? '', ['administrador','digitador','fiscal','verificador','pantalla'], true) ? $d['rol'] : 'digitador';
         $nuevoEstado = ($d['estado'] ?? '') === 'activo' ? 'activo' : 'inactivo';
         if ($nuevoRol !== 'administrador' || $nuevoEstado !== 'activo') {
             if ($id === (int) $_SESSION['idusuario']) {

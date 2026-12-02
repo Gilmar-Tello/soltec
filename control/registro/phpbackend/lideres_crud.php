@@ -99,6 +99,7 @@ function listarLideres(array $d): void {
                         l.idtipolider,      tl.nombre AS tipolider_nombre,
                         l.idcampania,       ca.nombre AS campania_nombre,
                         l.empadronado,      l.vota_en,
+                        l.idmesa,
                         vc.nombre           AS vota_en_nombre,
                         l.observaciones,    l.fecha_registro
                     FROM lider l
@@ -139,6 +140,16 @@ function obtenerAuxiliares(): void {
             WHERE estado = 'activo' ORDER BY nombre ASC
         ")->fetchAll();
 
+        $mesas = [];
+        try {
+            $mesas = $pdo->query("
+                SELECT m.idmesa AS id, CONCAT(c.nombre, ' - Mesa ', m.numero) AS nombre
+                FROM mesa m JOIN centro_votacion c ON c.idcentro = m.idcentro
+                WHERE m.estado = 'activo' AND c.estado = 'activo'
+                ORDER BY c.nombre ASC, m.numero ASC
+            ")->fetchAll();
+        } catch (PDOException $e) { /* módulo de votación aún no instalado */ }
+
         $trabs = $pdo->query("
             SELECT idtrabajo AS id, nombre FROM trabajo
             WHERE estado = 'activo' ORDER BY nombre ASC
@@ -161,6 +172,7 @@ function obtenerAuxiliares(): void {
 
         responder(true, 'OK', [
             'comunidades' => $coms,
+            'mesas'       => $mesas,
             'trabajos'    => $trabs,
             'profesiones' => $profs,
             'tiposLider'  => $tipos,
@@ -202,7 +214,7 @@ function crearLider(array $d): void {
                 dpi, fecha_nacimiento, telefono, direccion_exacta,
                 idcomunidad, idtrabajo, tipo_comercio,
                 idprofesion, graduado_de, idtipolider, idcampania,
-                empadronado, vota_en, observaciones
+                empadronado, vota_en, idmesa, observaciones
             ) VALUES (
                 :alias,
                 :primer_nombre, :segundo_nombre, :tercer_nombre,
@@ -210,7 +222,7 @@ function crearLider(array $d): void {
                 :dpi, :fecha_nacimiento, :telefono, :direccion_exacta,
                 :idcomunidad, :idtrabajo, :tipo_comercio,
                 :idprofesion, :graduado_de, :idtipolider, :idcampania,
-                :empadronado, :vota_en, :observaciones
+                :empadronado, :vota_en, :idmesa, :observaciones
             )
         ");
         $stmt->execute(buildParams($campos));
@@ -274,6 +286,7 @@ function editarLider(array $d): void {
                 idcampania       = :idcampania,
                 empadronado      = :empadronado,
                 vota_en          = :vota_en,
+                idmesa           = :idmesa,
                 observaciones    = :observaciones
             WHERE idlider = :id
         ");
@@ -349,6 +362,7 @@ function extraerCampos(array $d): array {
         'idcampania'       => intval($d['idcampania']   ?? 0),
         'empadronado'      => in_array($d['empadronado'] ?? '', ['si','no'], true) ? $d['empadronado'] : 'no',
         'vota_en'          => intval($d['vota_en']      ?? 0),
+        'idmesa'           => intval($d['idmesa']       ?? 0) ?: null,
         'observaciones'    => sanitizar($d['observaciones']  ?? ''),
     ];
 }
@@ -402,6 +416,7 @@ function buildParams(array $c): array {
         ':idcampania'       => $c['idcampania'],
         ':empadronado'      => $c['empadronado'],
         ':vota_en'          => $c['vota_en'],
+        ':idmesa'           => $c['idmesa'],
         ':observaciones'    => $c['observaciones']    ?: null,
     ];
 }

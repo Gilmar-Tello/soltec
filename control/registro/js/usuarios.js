@@ -207,9 +207,10 @@ function renderTabla() {
       const nombreCompleto = nombreFull(u);
       const iniciales      = `${u.primer_nombre[0]}${u.primer_apellido[0]}`.toUpperCase();
 
-      const badgeRol = u.rol === 'administrador'
-        ? `<span class="badge badge-admin">${svg('ico-user-gear', 12)} Administrador</span>`
-        : `<span class="badge badge-digit">${svg('ico-keyboard', 12)} Digitador</span>`;
+      const ROLES = { administrador:['badge-admin','ico-user-gear','Administrador'], digitador:['badge-digit','ico-keyboard','Digitador'],
+                      fiscal:['badge-digit','ico-user','Fiscal'], verificador:['badge-digit','ico-user','Verificador'], pantalla:['badge-digit','ico-user','Pantalla'] };
+      const [rCls, rIco, rTxt] = ROLES[u.rol] || ROLES.digitador;
+      const badgeRol = `<span class="badge ${rCls}">${svg(rIco, 12)} ${rTxt}</span>`;
 
       const badgeEst = u.estado === 'activo'
         ? `<span class="badge badge-activo">${svg('ico-check', 12)} Activo</span>`

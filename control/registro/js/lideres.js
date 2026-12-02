@@ -62,6 +62,7 @@ const DOM = {
   campoDireccion       : safe('campoDireccion'),
   campoComunidad       : safe('campoComunidad'),
   campoVotaEn          : safe('campoVotaEn'),
+  campoMesa            : safe('campoMesa'),
   campoTrabajo         : safe('campoTrabajo'),
   campoTipoComercio    : safe('campoTipoComercio'),
   campoProfesion       : safe('campoProfesion'),
@@ -225,6 +226,7 @@ async function cargarDatos() {
   if (!rLid.ok) { errorCarga(rLid.mensaje); return; }
 
   state.comunidades = rAux.ok ? (rAux.datos?.comunidades ?? []) : [];
+  state.mesas       = rAux.ok ? (rAux.datos?.mesas ?? []) : [];
   state.trabajos    = rAux.ok ? (rAux.datos?.trabajos    ?? []) : [];
   state.profesiones = rAux.ok ? (rAux.datos?.profesiones ?? []) : [];
   state.tiposLider  = rAux.ok ? (rAux.datos?.tiposLider  ?? []) : [];
@@ -257,6 +259,7 @@ function llenarSelects() {
   llenarSelect(DOM.filtroCampania,       state.campanias,   'id', 'nombre', '— Campaña —');
   llenarSelect(DOM.campoComunidad,       state.comunidades, 'id', 'nombre', '— Seleccione —');
   llenarSelect(DOM.campoVotaEn,          state.comunidades, 'id', 'nombre', '— Seleccione —');
+  llenarSelect(DOM.campoMesa,            state.mesas ?? [], 'id', 'nombre', '— Sin asignar —');
   llenarSelect(DOM.campoTrabajo,         state.trabajos,    'id', 'nombre', '— Seleccione —');
   llenarSelect(DOM.campoProfesion,       state.profesiones, 'id', 'nombre', '— Seleccione —');
   llenarSelect(DOM.campoTipoLider,       state.tiposLider,  'id', 'nombre', '— Seleccione —');
@@ -426,6 +429,7 @@ function abrirModalEditar(id) {
   DOM.campoDireccion     && (DOM.campoDireccion.value     = deco(l.direccion_exacta));
   DOM.campoComunidad     && (DOM.campoComunidad.value     = l.idcomunidad     ?? '');
   DOM.campoVotaEn        && (DOM.campoVotaEn.value        = l.vota_en         ?? '');
+  DOM.campoMesa          && (DOM.campoMesa.value          = l.idmesa          ?? '');
   DOM.campoTrabajo       && (DOM.campoTrabajo.value       = l.idtrabajo       ?? '');
   DOM.campoTipoComercio  && (DOM.campoTipoComercio.value  = deco(l.tipo_comercio));
   DOM.campoProfesion     && (DOM.campoProfesion.value     = l.idprofesion     ?? '');
@@ -476,6 +480,7 @@ async function guardarLider() {
     direccion_exacta : DOM.campoDireccion?.value.trim().toUpperCase()      || '',
     idcomunidad      : DOM.campoComunidad?.value                           || '',
     vota_en          : DOM.campoVotaEn?.value                              || '',
+    idmesa           : DOM.campoMesa?.value                                || '',
     idtrabajo        : DOM.campoTrabajo?.value                             || '',
     tipo_comercio    : DOM.campoTipoComercio?.value.trim().toUpperCase()   || null,
     idprofesion      : DOM.campoProfesion?.value                           || '',
@@ -617,7 +622,7 @@ function limpiarFormulario() {
     DOM[c].value = '';
     DOM[c].classList.remove('invalid');
   });
-  ['campoComunidad','campoVotaEn','campoTrabajo','campoProfesion','campoTipoLider','campoCampania']
+  ['campoComunidad','campoVotaEn','campoMesa','campoTrabajo','campoProfesion','campoTipoLider','campoCampania']
     .forEach(s => {
       if (!DOM[s]) return;
       DOM[s].value = '';

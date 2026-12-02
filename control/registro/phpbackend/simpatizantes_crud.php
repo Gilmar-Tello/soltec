@@ -34,11 +34,18 @@ function catalogosAuxiliares(PDO $pdo): array {
     $trabs = $pdo->query("SELECT idtrabajo AS id, nombre FROM trabajo WHERE estado = 'activo' ORDER BY nombre ASC")->fetchAll();
     $profs = $pdo->query("SELECT idprofesion AS id, nombre FROM profesion WHERE estado = 'activo' ORDER BY nombre ASC")->fetchAll();
     $camps = $pdo->query("SELECT idcampania AS id, nombre FROM campania WHERE estado = 'activo' ORDER BY nombre ASC")->fetchAll();
+    $mesas = [];
+    try {
+        $mesas = $pdo->query("SELECT m.idmesa AS id, CONCAT(c.nombre, ' - Mesa ', m.numero) AS nombre
+            FROM mesa m JOIN centro_votacion c ON c.idcentro = m.idcentro
+            WHERE m.estado = 'activo' AND c.estado = 'activo' ORDER BY c.nombre ASC, m.numero ASC")->fetchAll();
+    } catch (PDOException $e) { /* módulo de votación aún no instalado */ }
     $nLid  = (int) $pdo->query("SELECT COUNT(*) FROM lider")->fetchColumn();
     return [
         'lideres'       => [],
         'lideres_total' => $nLid,
         'comunidades'   => $coms,
+        'mesas'         => $mesas,
         'trabajos'      => $trabs,
         'profesiones'   => $profs,
         'campanias'     => $camps,
@@ -153,6 +160,7 @@ function consultaPaginada(array $d): array {
                     s.graduado_de,
                     s.idcampania,       ca.nombre AS campania_nombre,
                     s.empadronado,      s.vota_en,
+                    s.idmesa,
                     vc.nombre           AS vota_en_nombre,
                     s.observaciones,    s.fecha_registro
                 FROM simpatizante s
@@ -236,7 +244,7 @@ function crearSimpatizante(array $d): void {
                 dpi, fecha_nacimiento, telefono, direccion_exacta,
                 idcomunidad, idtrabajo, tipo_comercio,
                 idprofesion, graduado_de, idcampania,
-                empadronado, vota_en, observaciones
+                empadronado, vota_en, idmesa, observaciones
             ) VALUES (
                 :idlider,
                 :primer_nombre, :segundo_nombre, :tercer_nombre,
@@ -244,7 +252,7 @@ function crearSimpatizante(array $d): void {
                 :dpi, :fecha_nacimiento, :telefono, :direccion_exacta,
                 :idcomunidad, :idtrabajo, :tipo_comercio,
                 :idprofesion, :graduado_de, :idcampania,
-                :empadronado, :vota_en, :observaciones
+                :empadronado, :vota_en, :idmesa, :observaciones
             )
         ");
         $stmt->execute(buildParams($campos));
@@ -300,6 +308,7 @@ function editarSimpatizante(array $d): void {
                 idcampania       = :idcampania,
                 empadronado      = :empadronado,
                 vota_en          = :vota_en,
+                idmesa           = :idmesa,
                 observaciones    = :observaciones
             WHERE idsimpatizante = :id
         ");
@@ -374,6 +383,7 @@ function extraerCampos(array $d): array {
         'idcampania'       => intval($d['idcampania'] ?? 0),
         'empadronado'      => in_array($d['empadronado'] ?? '', ['si','no'], true) ? $d['empadronado'] : 'no',
         'vota_en'          => intval($d['vota_en'] ?? 0),
+        'idmesa'           => intval($d['idmesa'] ?? 0) ?: null,
         'observaciones'    => sanitizar($d['observaciones'] ?? ''),
     ];
 }
@@ -423,6 +433,7 @@ function buildParams(array $c): array {
         ':idcampania'       => $c['idcampania'],
         ':empadronado'      => $c['empadronado'],
         ':vota_en'          => $c['vota_en'],
+        ':idmesa'           => $c['idmesa'],
         ':observaciones'    => $c['observaciones']    ?: null,
     ];
 }

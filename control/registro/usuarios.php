@@ -235,6 +235,9 @@ soloAdmin();
         <option value="">— Todos los roles —</option>
         <option value="administrador">Administrador</option>
         <option value="digitador">Digitador</option>
+        <option value="fiscal">Fiscal</option>
+        <option value="verificador">Verificador</option>
+        <option value="pantalla">Pantalla</option>
       </select>
       <select id="filtroEstado" class="fsel">
         <option value="">— Todos los estados —</option>
@@ -325,6 +328,27 @@ soloAdmin();
             <div class="rol-icon"><svg style="width:22px;height:22px"><use href="#ico-keyboard"/></svg></div>
             <div class="rol-label">Digitador</div>
             <div class="rol-desc">Solo registrar y consultar</div>
+          </div>
+          <div class="rol-card" id="cardFiscal" onclick="seleccionarRol('fiscal')">
+            <input type="radio" name="rol" id="rol_fiscal" value="fiscal">
+            <div class="rol-check"><svg style="width:11px;height:11px"><use href="#ico-check"/></svg></div>
+            <div class="rol-icon"><svg style="width:22px;height:22px"><use href="#ico-user"/></svg></div>
+            <div class="rol-label">Fiscal</div>
+            <div class="rol-desc">Digita el acta de su mesa</div>
+          </div>
+          <div class="rol-card" id="cardVerif" onclick="seleccionarRol('verificador')">
+            <input type="radio" name="rol" id="rol_verificador" value="verificador">
+            <div class="rol-check"><svg style="width:11px;height:11px"><use href="#ico-check"/></svg></div>
+            <div class="rol-icon"><svg style="width:22px;height:22px"><use href="#ico-user"/></svg></div>
+            <div class="rol-label">Verificador</div>
+            <div class="rol-desc">Revisa y valida actas</div>
+          </div>
+          <div class="rol-card" id="cardPantalla" onclick="seleccionarRol('pantalla')">
+            <input type="radio" name="rol" id="rol_pantalla" value="pantalla">
+            <div class="rol-check"><svg style="width:11px;height:11px"><use href="#ico-check"/></svg></div>
+            <div class="rol-icon"><svg style="width:22px;height:22px"><use href="#ico-user"/></svg></div>
+            <div class="rol-label">Pantalla</div>
+            <div class="rol-desc">Solo ve el conteo en vivo</div>
           </div>
         </div>
       </div>

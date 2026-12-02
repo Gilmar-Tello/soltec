@@ -25,6 +25,15 @@ if (!isset($_SESSION['idusuario']) || !revalidarUsuario()) {
     exit;
 }
 
+// Roles de votación: solo ven las páginas "votacion_*" y logout.
+if (esRolVotacion()) {
+    $pag = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    if (strpos($pag, 'votacion_') !== 0 && $pag !== 'logout.php') {
+        header('Location: votacion_inicio.php');
+        exit;
+    }
+}
+
 /** Solo administradores (para páginas): si no, vuelve al dashboard. */
 function soloAdmin(): void {
     if (!esAdmin()) {
@@ -60,6 +69,12 @@ function menuSvg(string $icon): string {
         'fa-chart-bar' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/><line x1="1" y1="21" x2="23" y2="21"/></svg>',
         // Usuarios
         'fa-user-shield' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M17 11l1.5 1.5L22 9"/></svg>',
+        // Centros de votación
+        'fa-building-columns' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="M2 10l10-6 10 6z"/></svg>',
+        // Candidatos
+        'fa-person-booth' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 19c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5"/></svg>',
+        // Inicio votación
+        'fa-vote-yea' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>',
         // Salir
         'fa-right-from-bracket' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
     ];
@@ -69,6 +84,16 @@ function menuSvg(string $icon): string {
 // ── Menú según rol ───────────────────────────────────────────
 function renderMenu(string $paginaActual = ''): void {
     $admin = esAdmin();
+
+    if (esRolVotacion()) {
+        echo '<div class="menu-label">Votación</div>';
+        $it = [['votacion_inicio.php','fa-vote-yea','Inicio'],['logout.php','fa-right-from-bracket','Salir']];
+        foreach ($it as [$h,$ic,$lb]) {
+            $act = basename($paginaActual) === $h ? ' active' : '';
+            echo '<a href="'.$h.'" class="menu-item'.$act.'"><span class="menu-ico">'.menuSvg($ic).'</span> '.htmlspecialchars($lb).'</a>';
+        }
+        return;
+    }
 
     $menus = [
         'Principal' => [
@@ -86,6 +111,11 @@ function renderMenu(string $paginaActual = ''): void {
             ['href' => 'profesiones.php',    'icon' => 'fa-graduation-cap',    'label' => 'Profesiones',    'todos' => false],
             ['href' => 'tipolider.php',      'icon' => 'fa-star',              'label' => 'Tipos de Líder', 'todos' => false],
             ['href' => 'campanas.php',       'icon' => 'fa-flag',              'label' => 'Campañas',       'todos' => false],
+        ],
+        'Votación' => [
+            ['href' => 'votacion_inicio.php','icon' => 'fa-vote-yea',          'label' => 'Inicio votación','todos' => false],
+            ['href' => 'centros.php',        'icon' => 'fa-building-columns',  'label' => 'Centros y mesas','todos' => false],
+            ['href' => 'candidatos.php',     'icon' => 'fa-person-booth',      'label' => 'Candidatos',     'todos' => false],
         ],
         'Reportes' => [
             ['href' => 'informes.php',       'icon' => 'fa-chart-bar',         'label' => 'Informes',       'todos' => false],

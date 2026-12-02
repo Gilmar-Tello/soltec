@@ -280,6 +280,13 @@ require_once 'phpbackend/session_check.php';
             <div class="field-hint"><i class="fa fa-circle-info"></i> Comunidad donde le corresponde votar</div>
             <div class="field-error" id="err-vota_en">Obligatorio</div>
           </div>
+          <div class="field" style="margin-bottom:0">
+            <label><i class="fa fa-ballot-check"></i> Mesa donde vota</label>
+            <select id="campoMesa" class="campo-select">
+              <option value="">— Sin asignar —</option>
+            </select>
+            <div class="field-hint"><i class="fa fa-circle-info"></i> Opcional: centro de votación y mesa</div>
+          </div>
         </div>
       </div>
 

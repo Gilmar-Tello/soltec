@@ -69,6 +69,7 @@ const DOM = {
   campoDireccion       : $('campoDireccion'),
   campoComunidad       : $('campoComunidad'),
   campoVotaEn          : $('campoVotaEn'),
+  campoMesa            : $('campoMesa'),
   campoTrabajo         : $('campoTrabajo'),
   campoTipoComercio    : $('campoTipoComercio'),
   campoProfesion       : $('campoProfesion'),
@@ -242,6 +243,7 @@ async function cargarDatos() {
 
   auxCache          = resp.datos.auxiliares;
   state.comunidades = auxCache?.comunidades ?? [];
+  state.mesas       = auxCache?.mesas ?? [];
   state.trabajos    = auxCache?.trabajos    ?? [];
   state.profesiones = auxCache?.profesiones ?? [];
   state.campanias   = auxCache?.campanias   ?? [];
@@ -273,6 +275,7 @@ function llenarSelects() {
 
   llenarSelect(DOM.campoComunidad, state.comunidades, 'id', 'nombre', '— Seleccione —');
   llenarSelect(DOM.campoVotaEn,    state.comunidades, 'id', 'nombre', '— Seleccione —');
+  llenarSelect(DOM.campoMesa,      state.mesas ?? [], 'id', 'nombre', '— Sin asignar —');
   llenarSelect(DOM.campoTrabajo,   state.trabajos,    'id', 'nombre', '— Seleccione —');
   llenarSelect(DOM.campoProfesion, state.profesiones, 'id', 'nombre', '— Seleccione —');
   llenarSelect(DOM.campoCampania,  state.campanias,   'id', 'nombre', '— Seleccione —');
@@ -506,6 +509,7 @@ function abrirModalEditar(id) {
   DOM.campoDireccion     && (DOM.campoDireccion.value     = deco(s.direccion_exacta));
   DOM.campoComunidad     && (DOM.campoComunidad.value     = s.idcomunidad ?? '');
   DOM.campoVotaEn        && (DOM.campoVotaEn.value        = s.vota_en ?? '');
+  DOM.campoMesa          && (DOM.campoMesa.value          = s.idmesa ?? '');
   DOM.campoTrabajo       && (DOM.campoTrabajo.value       = s.idtrabajo ?? '');
   DOM.campoTipoComercio  && (DOM.campoTipoComercio.value  = deco(s.tipo_comercio));
   DOM.campoProfesion     && (DOM.campoProfesion.value     = s.idprofesion ?? '');
@@ -561,6 +565,7 @@ async function guardarSimpatizante() {
     direccion_exacta : DOM.campoDireccion.value.trim().toUpperCase(),
     idcomunidad      : DOM.campoComunidad.value,
     vota_en          : DOM.campoVotaEn.value,
+    idmesa           : DOM.campoMesa ? DOM.campoMesa.value : '',
     idtrabajo        : DOM.campoTrabajo.value,
     tipo_comercio    : DOM.campoTipoComercio.value.trim().toUpperCase()  || null,
     idprofesion      : DOM.campoProfesion.value,
@@ -704,7 +709,7 @@ function limpiarFormulario() {
     DOM[c].classList.remove('invalid');
   });
 
-  ['campoComunidad','campoVotaEn','campoTrabajo','campoProfesion','campoCampania']
+  ['campoComunidad','campoVotaEn','campoMesa','campoTrabajo','campoProfesion','campoCampania']
     .forEach(s => {
       if (!DOM[s]) return;
       DOM[s].value = '';
