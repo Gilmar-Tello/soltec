@@ -1,0 +1,321 @@
+/* ============================================================
+   POLÍTICA — css/dashboard.css
+   Requiere: css/app.css
+   FIX: dropdown autocomplete recortado por overflow:hidden
+   ============================================================ */
+
+/* ── BUSCADOR PRINCIPAL ────────────────────────────────────── */
+.search-hero {
+  background: linear-gradient(135deg, var(--purple-d) 0%, var(--purple-l) 100%);
+  border-radius: var(--radius);
+  padding: 28px 26px 24px;
+  margin-bottom: 20px;
+  position: relative;
+
+  /* ✅ FIX CLAVE: si está hidden, recorta el dropdown */
+  overflow: visible;
+}
+
+/* Mantener los círculos decorativos sin tapar contenido */
+.search-hero::before {
+  content:'';
+  position:absolute; right:-30px; top:-30px;
+  width:160px; height:160px; border-radius:50%;
+  background:rgba(77,184,255,.15);
+  pointer-events:none;
+  z-index:0;
+}
+.search-hero::after {
+  content:'';
+  position:absolute; left:-20px; bottom:-20px;
+  width:120px; height:120px; border-radius:50%;
+  background:rgba(255,255,255,.06);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ✅ Asegura que el contenido esté arriba de los decorativos */
+.search-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.search-hero-title {
+  color:#fff; font-size:20px; font-weight:800;
+  margin-bottom:4px; display:flex; align-items:center; gap:10px;
+}
+.search-hero-title i { color:var(--cyan); }
+.search-hero-sub { color:rgba(255,255,255,.60); font-size:13px; margin-bottom:18px; }
+
+/* Tipo selector */
+.tipo-tabs {
+  display:flex; gap:8px; margin-bottom:14px;
+}
+.tipo-tab {
+  display:flex; align-items:center; gap:7px;
+  padding:8px 18px; border-radius:20px;
+  border:1.5px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.10);
+  color:rgba(255,255,255,.75);
+  cursor:pointer; font-size:13px; font-weight:700;
+  transition:.18s;
+}
+.tipo-tab:hover { background:rgba(255,255,255,.18); color:#fff; }
+.tipo-tab.active {
+  background:#fff; color:var(--purple-d);
+  border-color:#fff;
+}
+.tipo-tab i { font-size:14px; }
+
+/* Input de búsqueda */
+.search-main-wrap { position:relative; }
+.search-main-wrap .search-ico {
+  position:absolute; left:16px; top:50%;
+  transform:translateY(-50%);
+  color:var(--muted); font-size:16px; pointer-events:none;
+  transition:.2s;
+}
+.search-main-input {
+  width:100%; padding:14px 52px 14px 48px;
+  border:2px solid transparent;
+  border-radius: var(--radius);
+  font-size:15px; color:var(--text);
+  background:#fff;
+  outline:none; transition:.2s;
+  box-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+.search-main-input:focus {
+  border-color:var(--cyan);
+  box-shadow:0 4px 24px rgba(77,184,255,.20);
+}
+.search-clear {
+  position:absolute; right:14px; top:50%;
+  transform:translateY(-50%);
+  background:none; border:none;
+  color:var(--muted); font-size:16px;
+  cursor:pointer; padding:4px;
+  display:none; transition:.18s;
+}
+.search-clear:hover { color:var(--error); }
+.search-clear.show { display:block; }
+
+/* Dropdown resultados */
+.search-results-drop {
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;
+  right:0;
+
+  background:#fff;
+  border-radius:var(--radius);
+  border:1.5px solid var(--border);
+  box-shadow:0 8px 32px rgba(27,38,59,.18);
+
+  /* ✅ muy arriba para no quedar debajo de nada */
+  z-index:99999;
+
+  max-height:320px;
+  overflow-y:auto;
+  display:none;
+}
+.search-results-drop.open { display:block; }
+
+.srd-header {
+  padding:10px 16px;
+  font-size:11px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.8px;
+  color:var(--muted); border-bottom:1px solid var(--border);
+  display:flex; justify-content:space-between;
+}
+.srd-item {
+  padding:11px 16px; cursor:pointer;
+  display:flex; align-items:center; gap:12px;
+  border-bottom:1px solid var(--border);
+  transition:.15s;
+}
+.srd-item:last-child { border-bottom:none; }
+.srd-item:hover { background:var(--purple-xl); }
+.srd-avatar {
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; color:#fff;
+}
+
+/* ✅ tu JS usa it._tipo = "lider" o "simpatizante" */
+.srd-avatar.lider { background:linear-gradient(135deg,var(--purple-d),var(--purple-l)); }
+.srd-avatar.simpatizante { background:linear-gradient(135deg,#1b4bc0,#4db8ff); }
+
+.srd-name  { font-weight:700; font-size:13.5px; line-height:1.2; }
+.srd-meta  { font-size:11.5px; color:var(--muted); margin-top:1px; }
+.srd-empty { padding:22px; text-align:center; color:var(--muted); font-size:13.5px; }
+.srd-empty i { display:block; font-size:28px; margin-bottom:8px; opacity:.3; }
+
+/* ── ESTADO VACÍO ──────────────────────────────────────────── */
+.dash-empty {
+  text-align:center; padding:60px 20px;
+  color:var(--muted);
+}
+.dash-empty i { font-size:54px; opacity:.18; margin-bottom:16px; display:block; }
+.dash-empty p { font-size:14px; font-weight:600; }
+.dash-empty small { font-size:12.5px; }
+
+/* ── BOLETA ────────────────────────────────────────────────── */
+.boleta-wrap {
+  background:#fff;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+/* Cabecera boleta */
+.boleta-head {
+  background:linear-gradient(135deg,var(--purple-d) 0%,var(--purple-l) 100%);
+  padding:20px 24px;
+  display:flex; align-items:center; gap:16px;
+  position:relative; overflow:hidden;
+}
+.boleta-head::after {
+  content:''; position:absolute; right:-20px; top:-20px;
+  width:110px; height:110px; border-radius:50%;
+  background:rgba(77,184,255,.18); pointer-events:none;
+}
+.boleta-avatar-lg {
+  width:64px; height:64px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; font-weight:800; color:#fff; flex-shrink:0;
+  border:3px solid rgba(255,255,255,.35);
+}
+.boleta-avatar-lg.lider { background:rgba(255,255,255,.18); }
+.boleta-avatar-lg.simp  { background:rgba(77,184,255,.35); }
+.boleta-head-info { flex:1; }
+.boleta-nombre { color:#fff; font-size:18px; font-weight:800; line-height:1.2; }
+.boleta-dpi    { color:rgba(255,255,255,.65); font-size:12.5px; margin-top:3px; }
+.boleta-dpi i  { margin-right:5px; }
+.boleta-tipo-badge {
+  padding:5px 16px; border-radius:20px;
+  font-size:12px; font-weight:800;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff; white-space:nowrap;
+}
+
+/* Acciones de boleta */
+.boleta-actions {
+  padding:14px 22px;
+  display:flex; gap:10px; align-items:center;
+  border-bottom:1px solid var(--border);
+  background:var(--purple-2);
+}
+
+/* Secciones de boleta */
+.boleta-body { padding:20px 24px; }
+.boleta-section { margin-bottom:22px; }
+.boleta-section:last-child { margin-bottom:0; }
+.boleta-section-title {
+  font-size:11px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.9px;
+  color:var(--purple-d);
+  display:flex; align-items:center; gap:8px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--border);
+  margin-bottom:14px;
+}
+.boleta-section-title i { color:var(--purple-l); font-size:13px; }
+
+/* Grid campos boleta */
+.boleta-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px 20px;
+}
+.boleta-grid-2 {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px 20px;
+}
+.boleta-campo-lbl {
+  font-size:10.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.7px;
+  color:var(--muted); margin-bottom:3px;
+}
+.boleta-campo-val {
+  font-size:13.5px; font-weight:600;
+  color:var(--text); word-break:break-word;
+}
+.boleta-campo-val.empty { color:#c3cfde; font-style:italic; font-weight:400; }
+
+/* Badge empadronado en boleta */
+.bol-badge-si { background:#DCFCE7; color:#16A34A; }
+.bol-badge-no { background:#F3F4F6; color:#6B7280; }
+.bol-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 11px; border-radius:20px;
+  font-size:12px; font-weight:700;
+}
+
+/* Observaciones */
+.boleta-obs {
+  background:var(--purple-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 15px;
+  font-size:13px; color:var(--text);
+  line-height:1.6;
+}
+
+/* ── ESTILOS DE IMPRESIÓN ──────────────────────────────────── */
+@media print {
+  body * { visibility:hidden; }
+  .boleta-print-area,
+  .boleta-print-area * { visibility:visible; }
+  .boleta-print-area {
+    position:fixed; inset:0;
+    background:#fff; padding:20px;
+    z-index:9999;
+  }
+  .boleta-actions { display:none !important; }
+  .boleta-head { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sidebar, .topbar, .filter-bar,
+  .search-hero, .no-print { display:none !important; }
+}
+
+@media (max-width:700px) {
+  .boleta-grid   { grid-template-columns:repeat(2,1fr); }
+  .boleta-grid-2 { grid-template-columns:1fr; }
+  .tipo-tabs     { flex-wrap:wrap; }
+}
+@media (max-width:480px) {
+  .boleta-grid { grid-template-columns:1fr 1fr; }
+}
+
+/* ── Botón TSE en el topbar del dashboard ── */
+.btn-tse-dashboard {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--purple-d);
+  background: var(--purple-xl, #f4f7fb);
+  border: 1.5px solid var(--purple-l);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: .18s;
+  white-space: nowrap;
+}
+.btn-tse-dashboard:hover {
+  background: var(--purple-2);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+.btn-tse-dashboard i {
+  font-size: 11px;
+  opacity: .75;
+}
+
+/* Ocultar en impresión (ya heredado por .no-print del topbar) */
+@media print {
+  .btn-tse-dashboard { display: none; }
+}

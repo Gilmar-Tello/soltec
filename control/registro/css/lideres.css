@@ -1,0 +1,167 @@
+/* ============================================================
+   POLÍTICA — css/lideres.css
+   ============================================================ */
+
+/* Celda nombre en tabla */
+.lid-cell { display:flex; align-items:center; gap:11px; }
+.lid-avatar {
+  width:40px; height:40px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg, var(--purple-d), var(--purple-l));
+  color:#fff; display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:800; transition:.3s;
+}
+/* Avatar especial en cumpleaños */
+.lid-avatar.avatar-cumple {
+  background:linear-gradient(135deg, #F59E0B, #EF4444);
+  box-shadow:0 0 0 3px #FEF3C7;
+  animation: pulse-cumple 1.5s infinite;
+}
+@keyframes pulse-cumple {
+  0%,100% { box-shadow:0 0 0 3px #FEF3C7; }
+  50%      { box-shadow:0 0 0 6px #FDE68A; }
+}
+
+.lid-name  { font-weight:700; font-size:13.5px; line-height:1.2; }
+.lid-alias { color:var(--purple-l); font-style:italic; font-weight:800; font-size:12px; }
+.lid-dpi   { font-size:11px; color:var(--muted); margin-top:2px; }
+.lid-dpi i { font-size:9px; margin-right:3px; }
+
+/* Fila destacada en cumpleaños */
+.row-cumple { background:#FFFBEB !important; }
+.row-cumple:hover { background:#FEF3C7 !important; }
+
+/* Badge empadronado */
+.badge-si { background:#DCFCE7; color:#16A34A; }
+.badge-no { background:#F3F4F6; color:#6B7280; }
+
+/* Botón cumpleaños en acciones */
+.act-btn.cumple {
+  background:#FEF3C7; color:#D97706;
+  border:none; border-radius:6px;
+  width:30px; height:30px;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; text-decoration:none;
+  font-size:13px; transition:.18s;
+}
+.act-btn.cumple:hover { background:#FDE68A; color:#92400E; transform:scale(1.1); }
+
+/* Teléfono con prefijo +502 */
+.tel-wrap {
+  display:flex; align-items:center;
+  border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  background:#f7f9fc; overflow:hidden; transition:.2s;
+  padding:0 !important;
+}
+.tel-wrap:focus-within {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(27,38,59,.10);
+  background:var(--white);
+}
+.tel-prefix {
+  padding:10px 10px 10px 12px;
+  font-size:13px; font-weight:700;
+  color:var(--purple-d); white-space:nowrap;
+  background:var(--purple-2);
+  border-right:1.5px solid var(--border);
+  user-select:none;
+}
+.tel-wrap input {
+  border:none !important; box-shadow:none !important;
+  padding:10px 12px; flex:1; background:transparent;
+  font-size:13.5px; color:var(--text); outline:none;
+}
+.tel-wrap.invalid { border-color:var(--error) !important; }
+
+/* Botón TSE */
+.btn-tse {
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:12.5px; padding:8px 14px;
+  border-color:var(--purple-l); color:var(--purple-d);
+}
+.btn-tse:hover { background:var(--purple-xl); }
+
+/* Secciones del formulario */
+.form-section {
+  background: var(--purple-2);
+  border:1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.form-section-title {
+  font-size:11.5px; font-weight:800;
+  text-transform:uppercase; letter-spacing:.8px;
+  color: var(--purple-d);
+  margin-bottom:14px;
+  display:flex; align-items:center; gap:8px;
+}
+.form-section-title i { color:var(--purple-l); font-size:13px; }
+
+/* Grid 3 columnas */
+.form-row-3 {
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:12px;
+}
+
+/* Select en modal */
+.campo-select {
+  width:100%; padding:10px 34px 10px 12px;
+  border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  font-size:13.5px; color:var(--text); background-color:#f7f9fc;
+  cursor:pointer; outline:none; transition:.2s; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%235b6779' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+}
+.campo-select:focus {
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(27,38,59,.10);
+  background-color:var(--white);
+}
+.campo-select.invalid { border-color:var(--error) !important; }
+
+/* Textarea */
+.campo-textarea {
+  width:100%; padding:10px 14px;
+  border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  font-size:13.5px; color:var(--text); background:#f7f9fc;
+  transition:.2s; outline:none; resize:vertical; min-height:72px;
+  font-family:inherit; line-height:1.5;
+}
+.campo-textarea:focus {
+  border-color:var(--purple); background:var(--white);
+  box-shadow:0 0 0 3px rgba(27,38,59,.10);
+}
+
+/* Cards empadronado */
+.empad-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.empad-card {
+  border:2px solid var(--border); border-radius:var(--radius-sm);
+  padding:12px 10px; cursor:pointer; transition:.2s;
+  display:flex; align-items:center; gap:10px;
+  background:#f7f9fc; position:relative;
+}
+.empad-card:hover { border-color:var(--purple-l); }
+.empad-card input[type="radio"] { position:absolute; opacity:0; }
+.empad-card-icon {
+  width:34px; height:34px; border-radius:8px;
+  background:var(--border); color:var(--purple);
+  display:flex; align-items:center; justify-content:center;
+  font-size:15px; transition:.2s; flex-shrink:0;
+}
+.empad-card span { font-size:13px; font-weight:700; }
+.empad-card.sel-si { border-color:var(--success); background:var(--success-bg); }
+.empad-card.sel-si .empad-card-icon { background:var(--success); color:#fff; }
+.empad-card.sel-no { border-color:var(--muted); background:#F9FAFB; }
+.empad-card.sel-no .empad-card-icon { background:#9CA3AF; color:#fff; }
+
+/* Modal ancho */
+.modal-xl { max-width:820px; }
+
+@media (max-width:700px) {
+  .form-row-3 { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:500px) {
+  .form-row-3 { grid-template-columns:1fr; }
+  .empad-cards { grid-template-columns:1fr; }
+}

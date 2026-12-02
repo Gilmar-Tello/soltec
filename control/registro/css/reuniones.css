@@ -1,0 +1,84 @@
+/* ============================================================
+   POLÍTICA — css/reuniones.css  (estilos propios del módulo)
+   Requiere: css/app.css
+   ============================================================ */
+
+/* Celda reunión en tabla */
+.reun-cell { display:flex; align-items:center; gap:12px; }
+.reun-icon {
+  width:38px; height:38px; border-radius:10px; flex-shrink:0;
+  background:linear-gradient(135deg,var(--purple-d),var(--purple-l));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:16px;
+}
+.reun-title { font-weight:700; font-size:13.5px; }
+.reun-lugar { font-size:11.5px; color:var(--muted); margin-top:2px; }
+.reun-lugar i { margin-right:3px; font-size:10px; }
+
+/* Badges de estado de reunión */
+.badge-programada { background:var(--warn-bg);    color:var(--warn);    }
+.badge-realizada  { background:var(--success-bg); color:var(--success); }
+.badge-cancelada  { background:var(--error-bg);   color:var(--error);   }
+
+/* Textarea en modal */
+.campo-textarea {
+  width:100%; padding:10px 14px;
+  border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  font-size:13.5px; color:var(--text); background:#f7f9fc;
+  transition:.2s; outline:none; resize:vertical; min-height:78px;
+  font-family:inherit; line-height:1.5;
+}
+.campo-textarea:focus {
+  border-color:var(--purple); background:var(--white);
+  box-shadow:0 0 0 3px rgba(27,38,59,.10);
+}
+.campo-textarea.invalid { border-color:var(--error) !important; }
+
+/* Select en modal */
+.campo-select {
+  width:100%; padding:10px 34px 10px 12px;
+  border:1.5px solid var(--border); border-radius:var(--radius-sm);
+  font-size:13.5px; color:var(--text); background-color:#f7f9fc;
+  cursor:pointer; outline:none; transition:.2s; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%235b6779' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 10px center;
+}
+.campo-select:focus {
+  border-color:var(--purple); background-color:var(--white);
+  box-shadow:0 0 0 3px rgba(27,38,59,.10);
+}
+.campo-select.invalid { border-color:var(--error) !important; }
+
+/* Datetime-local con ícono */
+.input-wrap input[type="datetime-local"] {
+  padding-left:38px;
+  color-scheme:light;
+}
+
+/* Cards de estado (modal cambiar estado) */
+.estado-cards {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:10px; margin-top:10px;
+}
+.estado-card {
+  border:2px solid var(--border); border-radius:var(--radius);
+  padding:14px 8px; cursor:pointer; transition:.2s;
+  display:flex; flex-direction:column; align-items:center; gap:7px;
+  text-align:center; background:#f7f9fc; position:relative;
+}
+.estado-card:hover { border-color:var(--purple-l); background:var(--purple-xl); }
+.estado-card input[type="radio"] { position:absolute; opacity:0; }
+.estado-card-icon {
+  width:36px; height:36px; border-radius:9px;
+  background:var(--border); color:var(--purple);
+  display:flex; align-items:center; justify-content:center;
+  font-size:17px; transition:.2s;
+}
+.estado-card span { font-size:12px; font-weight:700; }
+
+.estado-card.sel-programada { border-color:var(--warn);    background:var(--warn-bg);    }
+.estado-card.sel-realizada  { border-color:var(--success); background:var(--success-bg); }
+.estado-card.sel-cancelada  { border-color:var(--error);   background:var(--error-bg);   }
+.estado-card.sel-programada .estado-card-icon { background:var(--warn);    color:#fff; }
+.estado-card.sel-realizada  .estado-card-icon { background:var(--success); color:#fff; }
+.estado-card.sel-cancelada  .estado-card-icon { background:var(--error);   color:#fff; }
