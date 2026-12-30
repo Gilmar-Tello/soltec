@@ -150,6 +150,8 @@ async function sincronizarVentasPendientesInterno() {
             formData.append('items', JSON.stringify(venta.items));
             formData.append('cliente_id', venta.cliente_id || '');
             formData.append('tipo_pago', venta.tipo_pago);
+            ['es_entrega', 'entrega_nombre', 'entrega_telefono', 'entrega_direccion']
+                .forEach(campo => formData.append(campo, venta[campo] || ''));
             formData.append('monto_recibido', venta.monto_recibido);
             formData.append('descuento', venta.descuento || 0);
             formData.append('notas', venta.notas || '');

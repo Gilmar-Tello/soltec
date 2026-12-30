@@ -69,14 +69,15 @@ class ClientesControlador {
         $nombre = trim($_POST['nombre'] ?? '');
         $tel    = trim($_POST['telefono'] ?? '');
         $nit    = trim($_POST['nit'] ?? '') ?: 'CF';
+        $dir    = mb_substr(trim($_POST['direccion'] ?? ''), 0, 255);
 
         if (!$nombre) {
             echo json_encode(['exito' => false, 'mensaje' => 'El nombre es obligatorio.']); exit;
         }
 
         $stmt = $this->db()->prepare(
-            "INSERT INTO clientes (tenant_id, nombre, telefono, nit" . (catalogoPorSucursal() ? ', sucursal_id' : '') . ") VALUES (:tid, :nombre, :telefono, :nit" . (catalogoPorSucursal() ? ', ' . sucursalTrabajo() : '') . ")");
-        $stmt->execute([':tid' => $tid, ':nombre' => $nombre, ':telefono' => $tel, ':nit' => $nit]);
+            "INSERT INTO clientes (tenant_id, nombre, telefono, nit, direccion" . (catalogoPorSucursal() ? ', sucursal_id' : '') . ") VALUES (:tid, :nombre, :telefono, :nit, :dir" . (catalogoPorSucursal() ? ', ' . sucursalTrabajo() : '') . ")");
+        $stmt->execute([':tid' => $tid, ':nombre' => $nombre, ':telefono' => $tel, ':nit' => $nit, ':dir' => $dir]);
         $id = $this->db()->lastInsertId();
 
         echo json_encode(['exito' => true, 'id' => $id, 'nombre' => $nombre]);

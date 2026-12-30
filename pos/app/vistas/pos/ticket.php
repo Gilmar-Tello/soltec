@@ -143,10 +143,20 @@ include RAIZ . '/app/vistas/plantillas/header.php';
             <div class="text-xs text-gray-400">Le atendió: <?= htmlspecialchars($venta['cajero']) ?></div>
         </div>
 
+        <?php if (!empty($venta['es_entrega'])): ?>
+        <div class="mb-3 text-xs">
+            <div class="font-bold">ENTREGA</div>
+            <div><?= htmlspecialchars(trim($venta['entrega_nombre'] . ' ' . $venta['entrega_telefono'])) ?></div>
+            <div><?= htmlspecialchars($venta['entrega_direccion']) ?></div>
+        </div>
+        <?php endif; ?>
         <!-- Cliente -->
         <?php if ($venta['cliente_nombre']): ?>
         <div class="mb-3 text-xs">
             <div><span class="text-gray-500">Cliente:</span> <?= htmlspecialchars($venta['cliente_nombre']) ?></div>
+            <?php if (!empty($venta['cliente_nit'])): ?>
+            <div class="text-gray-400">NIT: <?= htmlspecialchars($venta['cliente_nit']) ?></div>
+            <?php endif; ?>
             <?php if (!empty($venta['cliente_telefono'])): ?>
             <div class="text-gray-400">Tel: <?= htmlspecialchars($venta['cliente_telefono']) ?></div>
             <?php endif; ?>

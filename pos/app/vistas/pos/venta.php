@@ -57,6 +57,19 @@
                 <button type="button" onclick="quitarClienteSeleccionado()"
                         class="text-red-400 hover:text-red-600 font-bold text-xs">✕ Quitar</button>
             </div>
+            <div id="datosCliente" class="hidden mt-2 text-xs text-gray-500 px-3 space-y-0.5"></div>
+            <?php if (!empty($entregasActivas)): ?>
+            <div id="bloqueEntrega" class="hidden mt-2 px-3">
+                <label class="flex items-center gap-2 text-sm font-bold text-gray-700 py-1 cursor-pointer">
+                    <input type="checkbox" id="esEntrega" onchange="alternarEntrega()" class="w-4 h-4"> 🛵 Es para entrega
+                </label>
+                <div id="camposEntrega" class="hidden mt-1 space-y-2">
+                    <input type="text" id="entregaDireccion" maxlength="255" placeholder="Dirección de entrega" class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none text-sm">
+                    <input type="text" id="entregaNombre" maxlength="100" placeholder="Quién recibe" class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none text-sm">
+                    <input type="tel" id="entregaTelefono" maxlength="30" placeholder="Teléfono de quien recibe" class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none text-sm">
+                </div>
+            </div>
+            <?php endif; ?>
             <div id="infoSaldoCliente" class="hidden mt-2 p-2 bg-blue-50 rounded-xl text-xs">
                 <div class="flex justify-between text-blue-700">
                     <span>Saldo disponible</span>
@@ -291,6 +304,9 @@
                    class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none text-sm mb-3">
             <label class="block text-sm font-700 text-gray-600 mb-1">NIT</label>
             <input type="text" id="nuevoClienteNit" placeholder="CF"
+                   class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none text-sm mb-3">
+            <label class="block text-sm font-700 text-gray-600 mb-1">Dirección</label>
+            <input type="text" id="nuevoClienteDireccion" maxlength="255"
                    class="w-full px-3 py-2 border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none text-sm mb-4">
             <div class="flex gap-3">
                 <button type="submit"
@@ -334,6 +350,10 @@
     <input type="hidden" name="monto_recibido" id="inputRecibido" value="0">
     <input type="hidden" name="descuento"      id="inputDescuento" value="0">
     <input type="hidden" name="notas"          id="inputNotas">
+    <input type="hidden" name="es_entrega" id="inputEsEntrega">
+    <input type="hidden" name="entrega_nombre" id="inputEntregaNombre">
+    <input type="hidden" name="entrega_telefono" id="inputEntregaTelefono">
+    <input type="hidden" name="entrega_direccion" id="inputEntregaDireccion">
     <input type="hidden" name="cotizacion_id"  id="inputCotizacionId" value="<?= !empty($cotizacionOrigen) ? $cotizacionOrigen['id'] : '' ?>">
 </form>
 
@@ -359,6 +379,7 @@ const clientesData = <?= jsonJs(array_map(fn($c) => [
     'nombre' => $c['nombre'],
     'nit' => $c['nit'] ?? '',
     'telefono' => $c['telefono'] ?? '',
+    'direccion' => $c['direccion'] ?? '',
     'saldo_favor' => floatval($c['saldo_favor']),
 ], $clientes)) ?>;
 
@@ -406,6 +427,7 @@ function filaClienteHtml(c, idx) {
              data-idx="${idx}">
             <div class="text-sm font-bold text-gray-800">${escaparHtml(c.nombre)}</div>
             ${sub ? `<div class="text-xs text-gray-400">${escaparHtml(sub)}</div>` : ''}
+            ${c.direccion ? `<div class="text-xs text-gray-400 truncate">${escaparHtml(c.direccion)}</div>` : ''}
         </div>`;
 }
 
@@ -431,14 +453,48 @@ function filtrarClientes(query) {
         (c.nit || '').toLowerCase().includes(query) ||
         (c.telefono || '').includes(query)
     ).slice(0, LIMITE_RESULTADOS);
-    indiceClienteSeleccionado = resultadosClientesActuales.length ? 0 : -1;
+    // Solo se marca si hay una coincidencia; con varias, el cajero debe elegir (flechas o toque)
+    indiceClienteSeleccionado = resultadosClientesActuales.length === 1 ? 0 : -1;
     pintarListaClientes();
+}
+
+// Teléfono, NIT y dirección: solo cuando hay un cliente elegido
+function mostrarDatosCliente(c) {
+    const caja = document.getElementById('datosCliente');
+    const filas = c ? [['Tel', c.telefono], ['NIT', c.nit], ['Dirección', c.direccion]].filter(f => f[1]) : [];
+    caja.innerHTML = filas.map(f => `<div><b>${f[0]}:</b> ${escaparHtml(f[1])}</div>`).join('');
+    caja.classList.toggle('hidden', filas.length === 0);
+
+    const bloque = document.getElementById('bloqueEntrega');
+    if (!bloque) return;   // negocio sin la función de entregas
+    bloque.classList.toggle('hidden', !c);
+    document.getElementById('esEntrega').checked = false;
+    document.getElementById('entregaDireccion').value = c ? c.direccion || '' : '';
+    document.getElementById('entregaNombre').value    = c ? c.nombre : '';
+    document.getElementById('entregaTelefono').value  = c ? c.telefono || '' : '';
+    alternarEntrega();
+}
+
+function alternarEntrega() {
+    const marcado = document.getElementById('esEntrega').checked;
+    document.getElementById('camposEntrega').classList.toggle('hidden', !marcado);
+}
+
+function leerEntrega() {
+    const check = document.getElementById('esEntrega');
+    if (!check || !check.checked || !clienteSeleccionadoId) {
+        return { es_entrega: '', entrega_nombre: '', entrega_telefono: '', entrega_direccion: '' };
+    }
+    const valor = id => document.getElementById(id).value.trim();
+    return { es_entrega: '1', entrega_nombre: valor('entregaNombre'),
+             entrega_telefono: valor('entregaTelefono'), entrega_direccion: valor('entregaDireccion') };
 }
 
 function seleccionarCliente(id) {
     const cliente = clientesData.find(c => String(c.id) === String(id));
     if (!cliente) return;
     clienteSeleccionadoId = String(id);
+    mostrarDatosCliente(cliente);
     document.getElementById('clienteSeleccionadoNombre').textContent = cliente.nombre;
     document.getElementById('clienteSeleccionadoInfo').classList.remove('hidden');
     document.getElementById('buscadorCliente').value = '';
@@ -451,6 +507,7 @@ function seleccionarCliente(id) {
 
 function quitarClienteSeleccionado() {
     clienteSeleccionadoId = '';
+    mostrarDatosCliente(null);
     document.getElementById('clienteSeleccionadoInfo').classList.add('hidden');
     actualizarInfoCliente();
 }
@@ -979,19 +1036,20 @@ async function guardarClienteRapido(e) {
     if (!nombre) return false;
     const telefono = document.getElementById('nuevoClienteTelefono').value.trim();
     const nit = document.getElementById('nuevoClienteNit').value.trim();
+    const direccion = document.getElementById('nuevoClienteDireccion').value.trim();
 
     try {
         const resp = await fetch('<?= URL_BASE ?>/?url=clientes/crearRapido', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ nombre, telefono, nit })
+            body: new URLSearchParams({ nombre, telefono, nit, direccion })
         });
         const data = await resp.json();
         if (!data.exito) {
             alert(data.mensaje || 'No se pudo crear el cliente.');
             return false;
         }
-        clientesData.push({ id: data.id, nombre: data.nombre, nit, telefono, saldo_favor: 0 });
+        clientesData.push({ id: data.id, nombre: data.nombre, nit: nit || 'CF', telefono, direccion, saldo_favor: 0 });
         cerrarModalNuevoCliente();
         seleccionarCliente(data.id);
     } catch (err) {
@@ -1176,6 +1234,12 @@ async function procesarVenta() {
     }
 
     const clienteId = clienteSeleccionadoId;
+    const entrega = leerEntrega();
+    if (entrega.es_entrega && !entrega.entrega_direccion) {
+        alert('Escribí la dirección de entrega.');
+        document.getElementById('entregaDireccion').focus();
+        return;
+    }
     const notas = document.getElementById('notasVenta').value;
 
     if (!online) {
@@ -1184,6 +1248,7 @@ async function procesarVenta() {
             // Sucursal de la CAJA con la que se armo este carrito: al sincronizar, la venta va a la caja abierta de ESA sucursal
             sucursal_id: <?= (int) ($sucCaja ?? 0) ?>,
             cliente_id: clienteId,
+            ...entrega,
             tipo_pago: tipoPago,
             monto_recibido: recibido,
             descuento: desc,
@@ -1203,6 +1268,10 @@ async function procesarVenta() {
 
     document.getElementById('inputItems').value    = JSON.stringify(carrito.map(i=>({id:i.id,cantidad:i.cantidad,precio:i.precio})));
     document.getElementById('inputCliente').value  = clienteId;
+    document.getElementById('inputEsEntrega').value        = entrega.es_entrega;
+    document.getElementById('inputEntregaNombre').value    = entrega.entrega_nombre;
+    document.getElementById('inputEntregaTelefono').value  = entrega.entrega_telefono;
+    document.getElementById('inputEntregaDireccion').value = entrega.entrega_direccion;
     document.getElementById('inputRecibido').value = recibido;
     document.getElementById('inputDescuento').value= desc;
     document.getElementById('inputNotas').value    = notas;
@@ -1211,6 +1280,7 @@ async function procesarVenta() {
 
 function mostrarTicketOffline(venta) {
     const fecha = new Date().toLocaleString('es-GT');
+    const cli = clientesData.find(c => String(c.id) === String(venta.cliente_id));
     const itemsHtml = venta.items.map(i => `
         <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
             <div>
@@ -1232,6 +1302,7 @@ function mostrarTicketOffline(venta) {
                 <div style="font-size:10px;color:#777;">${fecha}</div>
             </div>
             <div style="border-top:1px dashed #999;margin:10px 0;"></div>
+            ${cli ? `<div style="font-size:11px;margin-bottom:8px;">Cliente: ${escaparHtml(cli.nombre)}${cli.nit ? '<br>NIT: ' + escaparHtml(cli.nit) : ''}</div>` : ''}
             ${itemsHtml}
             <div style="border-top:1px dashed #999;margin:10px 0;"></div>
             <div style="font-size:11px;display:flex;justify-content:space-between;"><span>Subtotal</span><span>Q${venta.subtotal.toFixed(2)}</span></div>
@@ -1239,6 +1310,7 @@ function mostrarTicketOffline(venta) {
             <div style="font-size:14px;font-weight:bold;display:flex;justify-content:space-between;"><span>TOTAL</span><span>Q${venta.total.toFixed(2)}</span></div>
             <div style="font-size:11px;display:flex;justify-content:space-between;color:#777;"><span>Pago (${escaparHtml(venta.tipo_pago)})</span><span>Q${venta.monto_recibido.toFixed(2)}</span></div>
             ${venta.cambio > 0 ? `<div style="font-size:11px;font-weight:bold;color:green;display:flex;justify-content:space-between;"><span>Cambio</span><span>Q${venta.cambio.toFixed(2)}</span></div>` : ''}
+            ${venta.es_entrega ? `<div style="border-top:1px dashed #999;margin:10px 0;"></div><div style="font-size:11px;"><b>ENTREGA</b><br>${escaparHtml(venta.entrega_nombre)} ${escaparHtml(venta.entrega_telefono)}<br>${escaparHtml(venta.entrega_direccion)}</div>` : ''}
             ${venta.notas ? `<div style="border-top:1px dashed #999;margin:10px 0;"></div><div style="font-size:11px;color:#444;"><b>Nota:</b> ${escaparHtml(venta.notas)}</div>` : ''}
             <div style="border-top:1px dashed #999;margin:10px 0;"></div>
             <div style="text-align:center;font-size:10px;color:#777;">¡Gracias por su compra!</div>

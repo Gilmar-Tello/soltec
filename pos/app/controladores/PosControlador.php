@@ -179,9 +179,11 @@ class PosControlador {
         unset($prodFoto);
 
         $stmt2 = $this->db()->prepare(
-            "SELECT id, nombre, nit, telefono, limite_credito, saldo_favor FROM clientes WHERE activo=1 AND tenant_id=:tid" . sqlSucursalId($sucCaja) . " ORDER BY nombre");
+            "SELECT id, nombre, nit, telefono, direccion, limite_credito, saldo_favor FROM clientes WHERE activo=1 AND tenant_id=:tid" . sqlSucursalId($sucCaja) . " ORDER BY nombre");
         $stmt2->execute([':tid'=>$tid]);
         $clientes = planPermiteCredito() ? $stmt2->fetchAll() : [];   // sin el modulo de Clientes no se ofrecen
+
+        $entregasActivas = funcionActiva('entregas') && $this->ventasTieneEntrega();
 
         // Si venimos de "Convertir en Venta" desde una cotización, precargamos sus datos
         $cotizacionOrigen = null;
@@ -248,6 +250,10 @@ class PosControlador {
             }
             $carrito = $this->validarCarrito($items, $tid, $descuento);
             $this->validarCliente($clienteId, $tid, $tipoPago);
+            $entrega = $this->datosEntrega($clienteId);
+            if ($entrega && $entrega['entrega_direccion'] === '') {
+                throw new ErrorValidacion('Escribí la dirección de entrega.');
+            }
 
             // Si viene de una cotización, verificar que siga abierta y sea de este tenant
             if ($cotizacionId) {
@@ -310,6 +316,7 @@ class PosControlador {
                    ':notas'    => $notas,
                ]);
             $ventaId = (int) $db->lastInsertId();
+            $this->guardarEntrega($db, $tid, $ventaId, $entrega);
 
             if ($cotizacionId) {
                 $upd = $db->prepare("UPDATE cotizaciones SET estado='convertida' WHERE id=:id AND tenant_id=:tid AND estado='abierta'");
@@ -412,7 +419,7 @@ class PosControlador {
     public function ticket($id) {
         $tid = tenantActual();
         $stmt = $this->db()->prepare(
-            "SELECT v.*, c.nombre AS cliente_nombre, c.telefono AS cliente_telefono, u.nombre AS cajero, ua.nombre AS anulada_por_nombre
+            "SELECT v.*, c.nombre AS cliente_nombre, c.telefono AS cliente_telefono, c.nit AS cliente_nit, u.nombre AS cajero, ua.nombre AS anulada_por_nombre
              FROM ventas v
              LEFT JOIN clientes c ON c.id = v.cliente_id
              JOIN usuarios u ON u.id = v.usuario_id
@@ -857,6 +864,7 @@ class PosControlador {
             }
             $db->prepare("INSERT INTO ventas ($columnas) VALUES($valores)")->execute($params);
             $ventaId = (int) $db->lastInsertId();
+            $this->guardarEntrega($db, $tid, $ventaId, $this->datosEntrega($clienteId));
 
             $this->registrarDetalleYDescontarStock($db, $tid, $ventaId, $carrito['items'],
                 'Venta #' . $ventaId . ' (sincronizada offline)', 'Esta venta requiere revisión manual.');
@@ -1019,6 +1027,35 @@ class PosControlador {
                 ':mot'=>$motivo, ':ref'=>$ventaId,
             ]);
         }
+    }
+
+    // ── Entregas a domicilio (funcion opcional "entregas") ────
+    private function ventasTieneEntrega(): bool {
+        static $tiene = null;
+        if ($tiene === null) {
+            $tiene = (bool) $this->db()->query("SHOW COLUMNS FROM ventas LIKE 'es_entrega'")->fetch();
+        }
+        return $tiene;
+    }
+
+    // Los datos quedan en la VENTA: la ficha del cliente no se modifica
+    private function datosEntrega(?int $clienteId): ?array {
+        if (!$clienteId || ($_POST['es_entrega'] ?? '') !== '1') return null;
+        if (!funcionActiva('entregas') || !$this->ventasTieneEntrega()) return null;
+        $texto = fn(string $campo, int $max) => mb_substr(trim((string) ($_POST[$campo] ?? '')), 0, $max);
+        return [
+            'nombre'    => $texto('entrega_nombre', 100),
+            'telefono'  => $texto('entrega_telefono', 30),
+            'entrega_direccion' => $texto('entrega_direccion', 255),
+        ];
+    }
+
+    private function guardarEntrega(PDO $db, int $tid, int $ventaId, ?array $entrega): void {
+        if (!$entrega) return;
+        $db->prepare("UPDATE ventas SET es_entrega=1, entrega_nombre=:n, entrega_telefono=:t, entrega_direccion=:d
+                      WHERE id=:id AND tenant_id=:tid")
+           ->execute([':n'=>$entrega['nombre'], ':t'=>$entrega['telefono'],
+                      ':d'=>$entrega['entrega_direccion'], ':id'=>$ventaId, ':tid'=>$tid]);
     }
 
     /** ¿Ya se ejecutó la migración que agrega ventas.offline_uuid? */

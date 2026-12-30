@@ -33,6 +33,13 @@ function catalogoFunciones(string $sistema): array {
                 'parametro'   => 'negocio_brix',   // hay que elegir a qué negocio de Brix se envía
                 'precio'      => 'Q100 al mes',
             ],
+            'entregas' => [
+                'nombre'      => 'Entregas a domicilio',
+                'icono'       => '🛵',
+                'descripcion' => 'En la venta se puede marcar la entrega, con dirección y quién recibe; sale en el ticket.',
+                'costo_extra' => false,
+                'disponible'  => true,    // requiere: migracion_pos_entregas
+            ],
             'sucursales' => [
                 'nombre'      => 'Sucursales',
                 'icono'       => '🏬',

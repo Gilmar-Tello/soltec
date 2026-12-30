@@ -14,7 +14,7 @@
 //     verdad, deben fallar de verdad (antes un ping guardado hacía creer que había red
 //     y la venta pendiente se marcaba con error).
 // ============================================================
-const CACHE_NAME = 'pos-gt-v6'; // v6: paleta de SOLTEC (las paginas guardadas se renuevan). v5: las ventas offline viajan con su sucursal (offline.js nuevo). v4: solo se guardan pos/index y pos/venta; caducidad de 12 h
+const CACHE_NAME = 'pos-gt-v7'; // v7: ventas con datos de entrega (offline.js nuevo). v6: paleta de SOLTEC (las paginas guardadas se renuevan). v5: las ventas offline viajan con su sucursal (offline.js nuevo). v4: solo se guardan pos/index y pos/venta; caducidad de 12 h
 const EDAD_MAX_PAGINA_MS = 12 * 60 * 60 * 1000;
 
 // Rutas (?url=...) con sesión que SÍ se guardan para trabajar sin internet
